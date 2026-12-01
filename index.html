@@ -120,6 +120,8 @@ footer .legal{margin-top:14px}
 .degrau.principal h3{font-size:32px}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+
+.so-ads{display:none}.via-anuncio .so-ads{display:block}.via-anuncio .so-org{display:none}
 </style>
 <script src="pixel.js" defer></script>
 </head>
@@ -235,9 +237,10 @@ footer .legal{margin-top:14px}
       <p class="nota">Só queres as três noites? <a href="https://vida.joaopaliteiro.com/" style="color:var(--indigo);font-weight:500">Ver Uma Só Vida™ →</a></p>
       <div class="caixa" data-comopagar>
         <h3>Como pagar</h3>
-        <p style="margin-top:8px;color:var(--ink-soft)">Pagas aqui mesmo, com toda a segurança (Stripe): cartão, MB WAY, Multibanco, Apple Pay ou Google Pay. Logo a seguir, escreves o teu nome e email e recebes no email o acesso e o grupo de WhatsApp.</p>
-        <p style="margin-top:8px;color:var(--ink-soft)">Preferes pagar por transferência bancária? Fala comigo e envio-te os dados em privado.</p>
-        <p style="margin-top:12px"><a href="#" data-other style="color:var(--indigo);font-weight:500">Falar comigo no WhatsApp</a></p>
+        <div class="so-org"><p style="margin-top:8px;color:var(--ink-soft)">Por MB WAY ou transferência bancária. Se precisares de pagar com cartão ou PayPal, diz-me e envio-te o link. Ao tocares no botão, abre-se uma conversa comigo no WhatsApp.</p></div>
+        <div class="so-ads"><p style="margin-top:8px;color:var(--ink-soft)">Pagas aqui mesmo, com toda a segurança (Stripe): cartão, MB WAY, Multibanco, Apple Pay ou Google Pay. Logo a seguir, escreves o teu nome e email e recebes no email o acesso e o grupo de WhatsApp.</p>
+        <p style="margin-top:8px;color:var(--ink-soft)">Preferes pagar por transferência bancária? Fala comigo e envio-te os dados em privado.</p></div>
+        <p style="margin-top:12px"><a href="#" data-other style="color:var(--indigo);font-weight:500">Pedir os dados de pagamento</a></p>
       </div>
       <div class="caixa" id="fechado" hidden>
         <p>As inscrições na Ascensão de Dezembro fecharam quando começaram as noites. Ainda podes vir aos outros dois degraus:</p>
@@ -320,7 +323,9 @@ document.documentElement.classList.add("js");
   var ITEM = "A Ascensão de Dezembro (3 noites + Retiro 19 dez + Serão 30 dez)", WHATS = "351933416434";
   var wa = function(t){ return "https://wa.me/" + WHATS + "?text=" + encodeURIComponent(t); };
   var ext = function(a,h){ if(!a) return; a.href = h; a.target = "_blank"; a.rel = "noopener"; };
-  var pay = function(a,u,h){ if(!a) return; if(u){ a.href = u; a.removeAttribute("target"); } else ext(a,h); };
+  var ADS = (function(){ var q = location.search, k = "jcp_via_anuncio"; var a = /[?&](utm_source=meta|fbclid=|via=anuncio)/.test(q); try { if (a) sessionStorage.setItem(k,"1"); else a = sessionStorage.getItem(k) === "1"; } catch(e){} return a; })();
+  if (ADS) { document.documentElement.classList.add("via-anuncio"); document.querySelectorAll('a[href*="joaopaliteiro.com/"]').forEach(function(a){ if (/\/\/(dezembro|vida|retiros|conselho)\.joaopaliteiro\.com\//.test(a.href) && a.href.indexOf("via=anuncio") < 0) a.href = a.href.replace(/\/(#|$)/, "/?via=anuncio$1"); }); }
+  var pay = function(a,u,h){ if(!a) return; if(ADS && u){ a.href = u; a.removeAttribute("target"); } else ext(a,h); };
   var now = new Date(), first = null;
   document.querySelectorAll("[data-grid] .pc").forEach(function(c){
     if (now > new Date(c.dataset.deadline)) { c.classList.add("expired"); return; }
@@ -329,6 +334,7 @@ document.documentElement.classList.add("js");
     pay(c.querySelector("[data-pagar]"), c.dataset.stripe, wa("Olá João! Quero o meu lugar: " + ITEM + ", a " + c.dataset.price + " (" + c.dataset.name + "). Podes enviar-me os dados para pagar?"));
     pay(c.querySelector("[data-prest]"), c.dataset.stripePrest, wa("Olá João! Quero " + ITEM + " em 3 prestações (180 € na inscrição + 85 € até 15 dez + 60 € até 26 dez). Podes enviar-me os dados para pagar a 1.ª?"));
   });
+  if (ADS) { var o = document.querySelector("[data-other]"); if (o) o.textContent = "Falar comigo no WhatsApp"; }
   ext(document.querySelector("[data-other]"), wa("Olá João! Quero inscrever-me n" + ITEM.replace(/^A /,"a ") + (first ? " (" + first.dataset.price + ")" : "") + ". Podes enviar-me os dados para pagar?"));
   var hp = document.querySelector("[data-hoje-preco]"), hb = document.querySelector("[data-hoje-btn]");
   var bt = document.querySelector("[data-barra-txt]"), bb = document.querySelector("[data-barra-btn]"), sim = document.querySelector("[data-sim]");
