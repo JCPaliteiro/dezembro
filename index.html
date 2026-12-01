@@ -219,17 +219,19 @@ footer .legal{margin-top:14px}
       </div>
       <div class="pgrupo">
         <div class="precos" data-grid data-item="A Ascensão de Dezembro (3 noites + Retiro 19 dez + Serão 30 dez)">
-          <div class="pc" data-deadline="2026-12-01T23:59:59Z" data-stripe="https://buy.stripe.com/cNi28q94UeSg8b0b5G4Ja0o" data-stripe-prest="https://buy.stripe.com/4gMeVcepefWk62S3De4Ja0q" data-price="295 €" data-name="Early Bird" data-from="">
+          <div class="pc" data-deadline="2026-12-02T02:59:59Z" data-stripe="https://buy.stripe.com/cNi28q94UeSg8b0b5G4Ja0o" data-stripe-prest="https://buy.stripe.com/4gMeVcepefWk62S3De4Ja0q" data-prest-txt="180 € na inscrição + 85 € até 15 dez + 60 € até 26 dez" data-price="295 €" data-name="Early Bird" data-from="">
             <div class="tag">Early Bird</div><div class="val">295 €</div>
             <div class="ate">até terça, 1 de dezembro, às 23h59</div>
             <a class="btn" href="#" data-pagar>Quero subir os três degraus</a>
             <p class="prest">ou em 3 prestações (325 €): <b>180 €</b> na inscrição · <b>85 €</b> até 15 dez · <b>60 €</b> até 26 dez</p>
             <a class="link-prest" href="#" data-prest>Quero pagar em 3 prestações</a>
           </div>
-          <div class="pc" data-deadline="2026-12-04T15:00:00Z" data-stripe="https://buy.stripe.com/00w4gy1Csh0o3UKgq04Ja0p" data-price="375 €" data-name="Preço normal" data-from="a partir de quarta, 2 de dezembro">
+          <div class="pc" data-deadline="2026-12-04T15:00:00Z" data-stripe="https://buy.stripe.com/00w4gy1Csh0o3UKgq04Ja0p" data-stripe-prest="https://buy.stripe.com/4gMeVcepefWk62S3De4Ja0q" data-prest-txt="180 € na inscrição + 125 € até 15 dez + 100 € até 26 dez" data-price="375 €" data-name="Preço normal" data-from="a partir de quarta, 2 de dezembro">
             <div class="tag">Preço normal</div><div class="val">375 €</div>
             <div class="ate">até sexta, 4 de dezembro, às 15h</div>
             <a class="btn" href="#" data-pagar>Quero subir os três degraus</a>
+            <p class="prest">ou em 3 prestações (405 €): <b>180 €</b> na inscrição · <b>125 €</b> até 15 dez · <b>100 €</b> até 26 dez</p>
+            <a class="link-prest" href="#" data-prest>Quero pagar em 3 prestações</a>
           </div>
         </div>
       </div>
@@ -293,7 +295,7 @@ footer .legal{margin-top:14px}
       <h2 id="t-faq">Perguntas frequentes</h2>
       <details><summary>Preciso de experiência ou de ter feito outros cursos?</summary><p>Não. É aberto a todos.</p></details>
       <details><summary>E se não puder estar ao vivo num dos encontros?</summary><p>Recebes as gravações: as três noites ficam disponíveis durante 1 ano, e também o Retiro e o Serão. Mas se puderes, vem ao vivo!</p></details>
-      <details><summary>Como funcionam as prestações?</summary><p>Só no Early Bird (até terça, 1 de dezembro): 180 € na inscrição, 85 € até 15 de dezembro e 60 € até 26 de dezembro, 325 € no total. A entrada no Retiro abre com a 2.ª prestação paga, e a do Serão com a 3.ª. Antes de cada prestação recebes um lembrete por email.</p></details>
+      <details><summary>Como funcionam as prestações?</summary><p>Estão sempre disponíveis, com um pequeno acréscimo sobre o preço em vigor. No Early Bird (até terça, 1 de dezembro): 180 € na inscrição, 85 € até 15 de dezembro e 60 € até 26 de dezembro, 325 € no total. No preço normal: 180 € na inscrição, 125 € até 15 de dezembro e 100 € até 26 de dezembro, 405 € no total. A entrada no Retiro abre com a 2.ª prestação paga, e a do Serão com a 3.ª. Antes de cada prestação recebes um lembrete por email.</p></details>
       <details><summary>Como pago?</summary><p>Por MB WAY ou transferência bancária. Se precisares de pagar com cartão ou PayPal, diz-me e envio-te o link. Ao tocares no botão, abre-se uma conversa comigo no WhatsApp com tudo preenchido.</p></details>
       <details><summary>Posso vir com amig@s?</summary><p>O desconto «Vem com amig@s» vale só nos bilhetes em separado (as 3 noites, o Retiro ou o Serão), não na Ascensão de Dezembro.</p></details>
       <details><summary>Até quando me posso inscrever?</summary><p>Até sexta, 4 de dezembro, às 15h, antes da primeira noite.</p></details>
@@ -332,7 +334,7 @@ document.documentElement.classList.add("js");
     if (!first) { first = c; c.classList.add("featured"); }
     else { c.classList.add("later"); if (c.dataset.from) c.querySelector(".ate").textContent = c.dataset.from; }
     pay(c.querySelector("[data-pagar]"), c.dataset.stripe, wa("Olá João! Quero o meu lugar: " + ITEM + ", a " + c.dataset.price + " (" + c.dataset.name + "). Podes enviar-me os dados para pagar?"));
-    pay(c.querySelector("[data-prest]"), c.dataset.stripePrest, wa("Olá João! Quero " + ITEM + " em 3 prestações (180 € na inscrição + 85 € até 15 dez + 60 € até 26 dez). Podes enviar-me os dados para pagar a 1.ª?"));
+    pay(c.querySelector("[data-prest]"), c.dataset.stripePrest, wa("Olá João! Quero " + ITEM + " em 3 prestações (" + c.dataset.prestTxt + "). Podes enviar-me os dados para pagar a 1.ª?"));
   });
   if (ADS) { var o = document.querySelector("[data-other]"); if (o) o.textContent = "Falar comigo no WhatsApp"; }
   ext(document.querySelector("[data-other]"), wa("Olá João! Quero inscrever-me n" + ITEM.replace(/^A /,"a ") + (first ? " (" + first.dataset.price + ")" : "") + ". Podes enviar-me os dados para pagar?"));
