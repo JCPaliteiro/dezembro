@@ -217,14 +217,14 @@ footer .legal{margin-top:14px}
       </div>
       <div class="pgrupo">
         <div class="precos" data-grid data-item="A Ascensão de Dezembro (3 noites + Retiro 19 dez + Serão 30 dez)">
-          <div class="pc" data-deadline="2026-12-01T23:59:59Z" data-price="295 €" data-name="Early Bird" data-from="">
+          <div class="pc" data-deadline="2026-12-01T23:59:59Z" data-stripe="https://buy.stripe.com/cNi28q94UeSg8b0b5G4Ja0o" data-stripe-prest="https://buy.stripe.com/4gMeVcepefWk62S3De4Ja0q" data-price="295 €" data-name="Early Bird" data-from="">
             <div class="tag">Early Bird</div><div class="val">295 €</div>
             <div class="ate">até terça, 1 de dezembro, às 23h59</div>
             <a class="btn" href="#" data-pagar>Quero subir os três degraus</a>
             <p class="prest">ou em 3 prestações (325 €): <b>180 €</b> na inscrição · <b>85 €</b> até 15 dez · <b>60 €</b> até 26 dez</p>
             <a class="link-prest" href="#" data-prest>Quero pagar em 3 prestações</a>
           </div>
-          <div class="pc" data-deadline="2026-12-04T15:00:00Z" data-price="375 €" data-name="Preço normal" data-from="a partir de quarta, 2 de dezembro">
+          <div class="pc" data-deadline="2026-12-04T15:00:00Z" data-stripe="https://buy.stripe.com/00w4gy1Csh0o3UKgq04Ja0p" data-price="375 €" data-name="Preço normal" data-from="a partir de quarta, 2 de dezembro">
             <div class="tag">Preço normal</div><div class="val">375 €</div>
             <div class="ate">até sexta, 4 de dezembro, às 15h</div>
             <a class="btn" href="#" data-pagar>Quero subir os três degraus</a>
@@ -235,8 +235,9 @@ footer .legal{margin-top:14px}
       <p class="nota">Só queres as três noites? <a href="https://vida.joaopaliteiro.com/" style="color:var(--indigo);font-weight:500">Ver Uma Só Vida™ →</a></p>
       <div class="caixa" data-comopagar>
         <h3>Como pagar</h3>
-        <p style="margin-top:8px;color:var(--ink-soft)">Por MB WAY ou transferência bancária. Se precisares de pagar com cartão ou PayPal, diz-me e envio-te o link. Ao tocares no botão, abre-se uma conversa comigo no WhatsApp.</p>
-        <p style="margin-top:12px"><a href="#" data-other style="color:var(--indigo);font-weight:500">Pedir os dados de pagamento</a></p>
+        <p style="margin-top:8px;color:var(--ink-soft)">Pagas aqui mesmo, com toda a segurança (Stripe): cartão, MB WAY, Multibanco, Apple Pay ou Google Pay. Logo a seguir, escreves o teu nome e email e recebes no email o acesso e o grupo de WhatsApp.</p>
+        <p style="margin-top:8px;color:var(--ink-soft)">Preferes pagar por transferência bancária? Fala comigo e envio-te os dados em privado.</p>
+        <p style="margin-top:12px"><a href="#" data-other style="color:var(--indigo);font-weight:500">Falar comigo no WhatsApp</a></p>
       </div>
       <div class="caixa" id="fechado" hidden>
         <p>As inscrições na Ascensão de Dezembro fecharam quando começaram as noites. Ainda podes vir aos outros dois degraus:</p>
@@ -319,13 +320,14 @@ document.documentElement.classList.add("js");
   var ITEM = "A Ascensão de Dezembro (3 noites + Retiro 19 dez + Serão 30 dez)", WHATS = "351933416434";
   var wa = function(t){ return "https://wa.me/" + WHATS + "?text=" + encodeURIComponent(t); };
   var ext = function(a,h){ if(!a) return; a.href = h; a.target = "_blank"; a.rel = "noopener"; };
+  var pay = function(a,u,h){ if(!a) return; if(u){ a.href = u; a.removeAttribute("target"); } else ext(a,h); };
   var now = new Date(), first = null;
   document.querySelectorAll("[data-grid] .pc").forEach(function(c){
     if (now > new Date(c.dataset.deadline)) { c.classList.add("expired"); return; }
     if (!first) { first = c; c.classList.add("featured"); }
     else { c.classList.add("later"); if (c.dataset.from) c.querySelector(".ate").textContent = c.dataset.from; }
-    ext(c.querySelector("[data-pagar]"), wa("Olá João! Quero o meu lugar: " + ITEM + ", a " + c.dataset.price + " (" + c.dataset.name + "). Podes enviar-me os dados para pagar?"));
-    ext(c.querySelector("[data-prest]"), wa("Olá João! Quero " + ITEM + " em 3 prestações (180 € na inscrição + 85 € até 15 dez + 60 € até 26 dez). Podes enviar-me os dados para pagar a 1.ª?"));
+    pay(c.querySelector("[data-pagar]"), c.dataset.stripe, wa("Olá João! Quero o meu lugar: " + ITEM + ", a " + c.dataset.price + " (" + c.dataset.name + "). Podes enviar-me os dados para pagar?"));
+    pay(c.querySelector("[data-prest]"), c.dataset.stripePrest, wa("Olá João! Quero " + ITEM + " em 3 prestações (180 € na inscrição + 85 € até 15 dez + 60 € até 26 dez). Podes enviar-me os dados para pagar a 1.ª?"));
   });
   ext(document.querySelector("[data-other]"), wa("Olá João! Quero inscrever-me n" + ITEM.replace(/^A /,"a ") + (first ? " (" + first.dataset.price + ")" : "") + ". Podes enviar-me os dados para pagar?"));
   var hp = document.querySelector("[data-hoje-preco]"), hb = document.querySelector("[data-hoje-btn]");
